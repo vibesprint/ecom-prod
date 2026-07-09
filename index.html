@@ -69,23 +69,24 @@
       </nav>
     </header>
 
-    <main class="product">
+    <main id="product" class="product">
       <div class="product__image-card">
         <img
+          id="product-image"
           class="product__image"
           src="./images/image-product-1.jpg"
           alt="Product"
         />
 
         <div class="product__image-nav">
-          <button class="product__nav-button">
+          <button id="previous-image-button" class="product__nav-button">
             <img
               class="product__nav-image"
               src="./images/icon-previous.svg"
               alt="Previous Product"
             />
           </button>
-          <button class="product__nav-button">
+          <button id="next-image-button" class="product__nav-button">
             <img
               class="product__nav-image"
               src="./images/icon-next.svg"
@@ -142,6 +143,8 @@
         </div>
       </div>
     </main>
+
+    <script src="./src/main.js"></script>
   </body>
 </html>
 
