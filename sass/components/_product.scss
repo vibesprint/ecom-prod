@@ -1,0 +1,68 @@
+@use "../fonts";
+@use "../colors";
+@use "../spacings";
+
+.product {
+  display: grid;
+  gap: 24px;
+
+  .product__image-card {
+    position: relative;
+  }
+
+  .product__image {
+    height: 300px;
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .product__image-nav {
+    position: absolute;
+    display: flex;
+    justify-content: space-between;
+    inset: 128px 16px;
+  }
+
+  .product__nav-button {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background-color: #ffffff;
+    padding: 16px;
+    width: 40px;
+    height: 40px;
+    box-sizing: border-box;
+  }
+
+  .product__nav-image {
+    max-width: 100%;
+  }
+
+  .product__text-section {
+    display: grid;
+    gap: 16px;
+    max-width: 327px;
+    margin-inline: auto;
+  }
+
+  .product__text-header {
+    display: grid;
+    gap: 16px;
+  }
+
+  .product__tag {
+    @include fonts.text-preset-6;
+    color: var(--grey-500);
+  }
+
+  .product__name {
+    @include fonts.text-preset-2;
+    color: var(--grey-950);
+  }
+
+  .product__desc {
+    @include fonts.text-preset-3-regular;
+    color: var(--grey-500);
+  }
+}

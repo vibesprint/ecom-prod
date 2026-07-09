@@ -14,6 +14,13 @@
 
     <link rel="stylesheet" href="./styles/styles.css" />
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght,YOPQ@100..900,300&display=swap"
+      rel="stylesheet"
+    />
+
     <title>Frontend Mentor | E-commerce product page</title>
 
     <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
@@ -62,12 +69,47 @@
       </nav>
     </header>
 
-    <div hidden>
-      Sneaker Company Fall Limited Edition Sneakers These low-profile sneakers
-      are your perfect casual wear companion. Featuring a durable rubber outer
-      sole, they’ll withstand everything the weather can offer. $125.00 50%
-      $250.00 0 Add to cart
-    </div>
+    <main class="product">
+      <div class="product__image-card">
+        <img
+          class="product__image"
+          src="./images/image-product-1.jpg"
+          alt="Product"
+        />
+
+        <div class="product__image-nav">
+          <button class="product__nav-button">
+            <img
+              class="product__nav-image"
+              src="./images/icon-previous.svg"
+              alt="Previous Product"
+            />
+          </button>
+          <button class="product__nav-button">
+            <img
+              class="product__nav-image"
+              src="./images/icon-next.svg"
+              alt="Next Product"
+            />
+          </button>
+        </div>
+      </div>
+
+      <div class="product__text-section">
+        <div class="product__text-header">
+          <p class="product__tag">Sneaker companion</p>
+          <h1 class="product__name">Fall Limited Edition Sneakers</h1>
+        </div>
+
+        <p class="product__desc">
+          These low-profile sneakers are your perfect casual wear companion.
+          Featuring a durable rubber outer sole, they’ll withstand everything
+          the weather can offer.
+        </p>
+      </div>
+    </main>
+
+    <div hidden>$125.00 50% $250.00 0 Add to cart</div>
   </body>
 </html>
 

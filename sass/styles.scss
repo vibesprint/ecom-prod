@@ -1,2 +1,7 @@
 @use "globals";
 @use "components";
+
+body {
+  display: grid;
+  gap: 24px;
+}

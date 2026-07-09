@@ -1,0 +1,58 @@
+// Typography
+// Font: Kumbh Sans
+
+@mixin text-preset-1 {
+  font-family: "Kumbh Sans", sans-serif;
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 48px;
+  letter-spacing: 0;
+}
+
+@mixin text-preset-2 {
+  font-family: "Kumbh Sans", sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 32px;
+  letter-spacing: 0;
+}
+
+@mixin text-preset-3-bold {
+  font-family: "Kumbh Sans", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 26px;
+  letter-spacing: 0;
+}
+
+@mixin text-preset-3-regular {
+  font-family: "Kumbh Sans", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 26px;
+  letter-spacing: 0;
+}
+
+@mixin text-preset-4 {
+  font-family: "Kumbh Sans", sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 26px;
+  letter-spacing: 0;
+}
+
+@mixin text-preset-5 {
+  font-family: "Kumbh Sans", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 16px;
+  letter-spacing: 2px;
+}
+
+@mixin text-preset-6 {
+  font-family: "Kumbh Sans", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 15px;
+  letter-spacing: 1.85px;
+}
