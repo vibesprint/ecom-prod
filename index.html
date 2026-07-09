@@ -26,8 +26,8 @@
     <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
   </head>
   <body>
-    <div class="sidebar sidebar--active">
-      <button class="sidebar__close-button">
+    <div id="sidebar" class="sidebar">
+      <button id="sidebar-close-button" class="sidebar__close-button">
         <img src="./images/icon-close.svg" alt="Close menu" />
       </button>
       <div class="sidebar__body">
@@ -54,7 +54,7 @@
     <header>
       <nav class="header">
         <div class="header__left">
-          <button class="header__nav-button">
+          <button id="sidebar-open-button" class="header__nav-button">
             <img src="./images/icon-menu.svg" alt="open menu" />
           </button>
           <a class="header__logo" href="#">

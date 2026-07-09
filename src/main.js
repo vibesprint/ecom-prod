@@ -1,5 +1,3 @@
-console.log("script loaded");
-
 const product = document.querySelector("#product");
 
 const next_button = product.querySelector("#next-image-button");
@@ -8,13 +6,11 @@ const product_image = product.querySelector("#product-image");
 
 next_button.addEventListener("click", () => {
   const url = getNextImageUrl();
-  console.log("changing the image url to", url);
   product_image.src = url;
 });
 
 previous_button.addEventListener("click", () => {
   const url = getPreviousImageUrl();
-  console.log("changing the image url to", url);
   product_image.src = url;
 });
 
@@ -39,4 +35,27 @@ function getPreviousImageUrl() {
   if (CURRENT_IDX < 0) CURRENT_IDX = IMAGE_URLS.length - 1;
 
   return IMAGE_URLS[CURRENT_IDX];
+}
+
+const sidebar_open_button = document.querySelector("#sidebar-open-button");
+const sidebar_close_button = document.querySelector("#sidebar-close-button");
+const sidebar = document.querySelector("#sidebar");
+
+sidebar_open_button.addEventListener("click", () => {
+  openSidebar();
+});
+
+sidebar_close_button.addEventListener("click", () => {
+  closeSidebar();
+});
+
+function openSidebar() {
+  sidebar.classList.add("sidebar--active");
+  sidebar.querySelector(".primary-nav__link a");
+  first_elem?.focus();
+}
+
+function closeSidebar() {
+  sidebar.classList.remove("sidebar--active");
+  sidebar_open_button.focus();
 }
