@@ -35,11 +35,16 @@
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background-color: #ffffff;
+    background-color: var(--white);
     padding: 16px;
     width: 40px;
     height: 40px;
     box-sizing: border-box;
+
+    &:hover,
+    &:focus {
+      cursor: pointer;
+    }
   }
 
   .product__nav-image {
@@ -122,30 +127,11 @@
     color: var(--grey-950);
   }
 
-  .product__add-to-cart-button {
-    padding: 16px 0px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 16px;
-
-    background-color: var(--orange-500);
-    border-radius: 10px;
-  }
-
-  .product__add-to-cart-icon {
-    height: 16px;
-    width: 16px;
-    background-color: var(--grey-950);
-    -webkit-mask-image: url("../images/icon-cart.svg");
-    mask-image: url("../images/icon-cart.svg");
-    mask-size: contain;
-    mask-position: center;
-    mask-repeat: no-repeat;
-  }
-
-  .product__add-to-cart-text {
-    @include fonts.text-preset-3-bold;
-    color: var(--grey-950);
+  .product__inc-button,
+  .product__dec-button {
+    &:hover,
+    &:focus {
+      cursor: pointer;
+    }
   }
 }

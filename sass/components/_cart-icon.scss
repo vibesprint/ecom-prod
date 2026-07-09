@@ -2,6 +2,11 @@
 
 .cart-icon {
   position: relative;
+
+  &:hover,
+  &:focus {
+    cursor: pointer;
+  }
 }
 
 .cart-icon__count {

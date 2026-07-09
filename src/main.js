@@ -91,7 +91,7 @@ function findProduct(product_id) {
 
 const product_increase_btn = product.querySelector(".product__inc-button");
 const product_decrease_btn = product.querySelector(".product__dec-button");
-const add_to_cart_btn = product.querySelector(".product__add-to-cart-button");
+const add_to_cart_btn = product.querySelector(".add-to-cart-button");
 
 const product_counter_text = product.querySelector(".product__counter-text");
 const cart_item_count = document.querySelector("#cart-item-count");

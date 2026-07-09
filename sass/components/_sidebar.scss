@@ -24,3 +24,10 @@
   left: 0%;
   visibility: visible;
 }
+
+.sidebar__close-button {
+  &:hover,
+  &:focus {
+    cursor: pointer;
+  }
+}
