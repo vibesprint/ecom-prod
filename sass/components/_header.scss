@@ -1,0 +1,25 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .header__links {
+    display: none;
+  }
+
+  .header__left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .header__right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .header__avatar {
+    max-height: 24px;
+  }
+}

@@ -1,44 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
-  
-  <title>Frontend Mentor | E-commerce product page</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
 
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 0.6875rem; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
-</head>
-<body>
+    <link rel="stylesheet" href="./styles/styles.css" />
 
-  Collections
-  Men
-  Women
-  About
-  Contact
+    <title>Frontend Mentor | E-commerce product page</title>
 
-  Sneaker Company
+    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  </head>
+  <body>
+    <header>
+      <nav class="header">
+        <div class="header__left">
+          <button class="header__nav-button">
+            <img src="./images/icon-menu.svg" alt="open menu" />
+          </button>
+          <a class="header__logo" href="#">
+            <img src="./images/logo.svg" alt="Go to home page" />
+          </a>
 
-  Fall Limited Edition Sneakers
+          <ul class="header__links">
+            <li class="header__link">
+              <a href="#">Collections</a>
+            </li>
+            <li class="header__link">
+              <a href="#">Men</a>
+            </li>
+            <li class="header__link">
+              <a href="#">Women</a>
+            </li>
+            <li class="header__link">
+              <a href="#">About</a>
+            </li>
+            <li class="header__link">
+              <a href="#">Contact</a>
+            </li>
+          </ul>
+        </div>
 
-  These low-profile sneakers are your perfect casual wear companion. Featuring a 
-  durable rubber outer sole, they’ll withstand everything the weather can offer.
+        <div class="header__right">
+          <button class="header__cart-button">
+            <img src="./images/icon-cart.svg" alt="Show cart" />
+          </button>
 
-  $125.00
-  50%
-  $250.00
+          <img
+            class="header__avatar"
+            src="./images/image-avatar.png"
+            alt="Profile"
+          />
+        </div>
+      </nav>
+    </header>
 
-  0
-  Add to cart
-  
-  <footer class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </footer>
-</body>
+    <div hidden>
+      Sneaker Company Fall Limited Edition Sneakers These low-profile sneakers
+      are your perfect casual wear companion. Featuring a durable rubber outer
+      sole, they’ll withstand everything the weather can offer. $125.00 50%
+      $250.00 0 Add to cart
+    </div>
+  </body>
 </html>
+
