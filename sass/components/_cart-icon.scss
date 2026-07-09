@@ -1,0 +1,27 @@
+@use "../fonts";
+
+.cart-icon {
+  position: relative;
+}
+
+.cart-icon__count {
+  position: absolute;
+  right: -20%;
+  top: -20%;
+  background-color: var(--orange-500);
+  color: var(--white);
+  border-radius: 40%;
+  @include fonts.text-preset-6;
+  font-size: 10px;
+  line-height: inherit;
+  visibility: hidden;
+  text-align: center;
+
+  // padding: 2px;
+  width: 19px;
+  height: 13px;
+}
+
+.cart-icon__count--active {
+  visibility: visible;
+}
