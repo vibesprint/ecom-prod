@@ -6,6 +6,13 @@
   display: grid;
   gap: 24px;
 
+  .product__body {
+    display: grid;
+    gap: 32px;
+    max-width: 327px;
+    margin-inline: auto;
+  }
+
   .product__image-card {
     position: relative;
   }
@@ -42,8 +49,6 @@
   .product__text-section {
     display: grid;
     gap: 16px;
-    max-width: 327px;
-    margin-inline: auto;
   }
 
   .product__text-header {
@@ -64,5 +69,39 @@
   .product__desc {
     @include fonts.text-preset-3-regular;
     color: var(--grey-500);
+  }
+
+  .product__price {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .product__price-left {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .product__price-discounted {
+    @include fonts.text-preset-2;
+    color: var(--grey-950);
+  }
+
+  .product__price-discount-pct {
+    width: 51px;
+    height: 27px;
+    border-radius: 6px;
+    background-color: var(--grey-950);
+    text-align: center;
+
+    @include fonts.text-preset-3-bold;
+    color: var(--white);
+  }
+
+  .product__price-original {
+    @include fonts.text-preset-3-bold;
+    color: var(--grey-500);
+    text-decoration: line-through;
   }
 }
