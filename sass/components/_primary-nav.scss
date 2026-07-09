@@ -1,0 +1,13 @@
+@use "../fonts";
+
+.primary-nav {
+  display: grid;
+  gap: 24px;
+  list-style: none;
+}
+
+.primary-nav__link {
+  @include fonts.text-preset-3-bold;
+  font-size: 18px;
+  color: var(--grey-950);
+}

@@ -1,12 +1,10 @@
+@use "../fonts";
+
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 16px;
-
-  .header__links {
-    display: none;
-  }
 
   .header__left {
     display: flex;

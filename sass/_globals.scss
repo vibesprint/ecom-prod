@@ -3,10 +3,16 @@ h1,
 h2,
 h3,
 p,
-body {
+body,
+ul {
   margin: 0;
   padding: 0;
   border: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
 }
 
 [hidden] {
