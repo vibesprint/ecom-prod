@@ -62,10 +62,11 @@ function closeSidebar() {
 
 const CART = [];
 
-function addToCart(product_id, product_name, quantity) {
+function addToCart(product_id, product_name, quantity, price) {
+  console.log("the cart is", CART);
   const prod = findProduct(product_id);
   if (prod == null) {
-    CART.push({ product_id, product_name, quantity });
+    CART.push({ product_id, product_name, quantity, price });
   } else prod.quantity += quantity;
 
   informAllCartListeners();
@@ -99,7 +100,9 @@ const cart_item_count = document.querySelector("#cart-item-count");
 const product_name = product.querySelector(".product__name");
 
 product_increase_btn.addEventListener("click", () => {
-  addToCart(1, product_name.textContent, 1);
+  let product_price = parseInt(product.getAttribute("product_price"));
+  product_price = Number.isNaN(product_price) ? 100 : product_price;
+  addToCart(1, product_name.textContent, 1, product_price);
 });
 
 product_decrease_btn.addEventListener("click", () => {
@@ -107,7 +110,9 @@ product_decrease_btn.addEventListener("click", () => {
 });
 
 add_to_cart_btn.addEventListener("click", () => {
-  addToCart(1, product_name.textContent, 1);
+  let product_price = parseInt(product.getAttribute("product_price"));
+  product_price = Number.isNaN(product_price) ? 100 : product_price;
+  addToCart(1, product_name.textContent, 1, product_price);
 });
 
 function informAllCartListeners() {
@@ -115,7 +120,128 @@ function informAllCartListeners() {
   product_counter_text.textContent = String(prod.quantity);
   cart_item_count.textContent = String(prod.quantity);
 
+  updateCartDisplay();
+
   if (prod.quantity === 0)
     cart_item_count.classList.remove("cart-icon__count--active");
   else cart_item_count.classList.add("cart-icon__count--active");
+}
+
+/*
+ * Required HTML structure of an item in cart display
+
+              <li class="cart-items-list__item">
+                <div class="cart-items-list__item-details">
+                  <img
+                    class="cart-items-list__item-image"
+                    src="./images/image-product-1-thumbnail.jpg"
+                    alt="Product"
+                  />
+                  <div class="cart-items-list__item-copy">
+                    <p class="cart-items-list__item-title">
+                      Fall Limited Edition Sneakers
+                    </p>
+                    <div class="cart-items-list__item-pricing">
+                      <p class="cart-items-list__price-and-quantity">
+                        $125.00 x 3
+                      </p>
+                      <p class="cart-items-list__item-total-price">$375.00</p>
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  class="cart-items-list__delete-button"
+                  aria-label="delete item"
+                >
+                  <img src="./images/icon-delete.svg" alt="" />
+                </button>
+              </li>
+*/
+
+const cart_button = document.querySelector("#cart-button");
+const cart_display = product.querySelector("#cart-display");
+const items_list_element = product.querySelector("#items-in-cart");
+const cart_list = product.querySelector("#cart-list");
+
+cart_button.addEventListener("click", () => {
+  cart_display.classList.toggle("cart-display--disabled");
+});
+
+function updateCartDisplay() {
+  items_list_element.replaceChildren();
+  for (let prod of CART)
+    items_list_element.appendChild(makeLiFromProduct(prod));
+
+  if (CART.length > 0) cart_list.classList.remove("cart-items-list--empty");
+  else cart_list.classList.add("cart-items-list--empty");
+}
+
+function makeLiFromProduct(product) {
+  const li = document.createElement("li");
+  li.classList.add("cart-items-list__item");
+
+  const details = makeItemDetailsFromProduct(product);
+
+  const button = document.createElement("button");
+  button.classList.add("cart-items-list__delete-button");
+  button.setAttribute("aria-label", "delete this item");
+  button.addEventListener("click", () => {
+    removeFromCart(product.product_id, product.quantity);
+  });
+
+  const btn_image = document.createElement("img");
+  btn_image.src = "./images/icon-delete.svg";
+  btn_image.alt = "";
+
+  button.appendChild(btn_image);
+
+  li.appendChild(details);
+  li.appendChild(button);
+  return li;
+}
+
+function makeItemDetailsFromProduct(product) {
+  const div = document.createElement("div");
+  div.classList.add("cart-items-list__item-details");
+
+  const img = document.createElement("img");
+  img.src = "./images/image-product-1-thumbnail.jpg";
+  img.alt = "Product";
+  img.classList.add("cart-items-list__item-image");
+
+  const item_copy = makeItemCopyFromProduct(product);
+
+  div.appendChild(img);
+  div.appendChild(item_copy);
+
+  return div;
+}
+
+function makeItemCopyFromProduct(product) {
+  const div = document.createElement("div");
+  div.classList.add("cart-items-list__item-copy");
+
+  const p = document.createElement("p");
+  p.classList.add("cart-items-list__item-title");
+  p.textContent = product.product_name;
+
+  const item_pricing = document.createElement("div");
+  item_pricing.classList.add("cart-items-list__item-pricing");
+  const price_and_quantity = document.createElement("p");
+  price_and_quantity.classList.add("cart-items-list__price-and-quantity");
+  price_and_quantity.textContent = `\$${product.price} x ${product.quantity}`;
+
+  item_pricing.appendChild(price_and_quantity);
+
+  const total_price = document.createElement("p");
+  total_price.classList.add("cart-items-list__item-total-price");
+  total_price.textContent = `\$${product.price * product.quantity}`;
+
+  item_pricing.appendChild(total_price);
+
+  div.appendChild(p);
+  div.appendChild(item_pricing);
+
+  return div;
 }
