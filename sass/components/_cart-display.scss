@@ -1,0 +1,30 @@
+@use "../fonts";
+@use "../colors";
+
+.cart-display {
+  display: grid;
+  gap: 23px;
+  align-items: center;
+  padding: 24px 0px;
+  background-color: var(--white);
+  border-radius: 10px;
+
+  .cart-display__heading {
+    @include fonts.text-preset-3-bold;
+  }
+
+  box-sizing: border-box;
+  position: absolute;
+  top: 2.5%;
+  width: 95%;
+  left: 2.5%;
+  z-index: 10;
+}
+
+.cart-display__heading {
+  padding-left: 1rem;
+}
+
+.cart-display--disabled {
+  display: none;
+}

@@ -126,6 +126,43 @@
             />
           </button>
         </div>
+        <div id="cart-display" class="cart-display">
+          <p class="cart-display__heading">Cart</p>
+          <div class="cart-items-list">
+            <ul class="cart-items-list__items">
+              <li class="cart-items-list__item">
+                <div class="cart-items-list__item-details">
+                  <img
+                    class="cart-items-list__item-image"
+                    src="./images/image-product-1-thumbnail.jpg"
+                    alt="Product"
+                  />
+                  <div class="cart-items-list__item-copy">
+                    <p class="cart-items-list__item-title">
+                      Fall Limited Edition Sneakers
+                    </p>
+                    <div class="cart-items-list__item-pricing">
+                      <p class="cart-items-list__price-and-quantity">
+                        $125.00 x 3
+                      </p>
+                      <p class="cart-items-list__item-total-price">$375.00</p>
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  class="cart-items-list__delete-button"
+                  aria-label="delete item"
+                >
+                  <img src="./images/icon-delete.svg" alt="" />
+                </button>
+              </li>
+            </ul>
+            <button class="cart-items-list__checkout-button">
+              <p class="cart-items-list__checkout-button-text">Checkout</p>
+            </button>
+          </div>
+        </div>
       </div>
 
       <div class="product__body">
@@ -179,4 +216,3 @@
     <script src="./src/main.js"></script>
   </body>
 </html>
-
