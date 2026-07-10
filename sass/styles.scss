@@ -2,6 +2,7 @@
 @use "components";
 
 .whole-container {
+  display: grid;
   gap: 24px;
   margin-inline: auto;
 }
@@ -10,5 +11,11 @@
   .whole-container {
     gap: 48px;
     max-width: 80%;
+  }
+}
+
+@media (min-width: 80rem) {
+  .whole-container {
+    gap: 96px;
   }
 }

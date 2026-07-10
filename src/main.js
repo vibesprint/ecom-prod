@@ -37,6 +37,70 @@ function getPreviousImageUrl() {
   return IMAGE_URLS[CURRENT_IDX];
 }
 
+const thumbnails_container = product.querySelector(
+  "#image-thumbnails-container",
+);
+
+function makeThumbnailImageButton(src, aria_label, isActive) {
+  const classes = ["thumbnails__thumbnail"];
+  if (isActive) classes.push("thumbnails__thumbnail--active");
+
+  const button = document.createElement("button");
+  button.setAttribute("aria-label", aria_label);
+  for (let cls of classes) button.classList.add(cls);
+
+  button.addEventListener("click", () => setActiveThumbnail(button));
+
+  const img = document.createElement("img");
+  img.src = src;
+  img.alt = "";
+  img.classList.add("thumbnails__thumbnail-image");
+
+  button.appendChild(img);
+
+  return button;
+}
+
+function setActiveThumbnail(thumbnail) {
+  for (let child of thumbnails_container.querySelectorAll(
+    ".thumbnails__thumbnail",
+  )) {
+    child.classList.remove("thumbnails__thumbnail--active");
+  }
+
+  thumbnail.classList.add("thumbnails__thumbnail--active");
+
+  let imgidx = thumbnail.getAttribute("url_idx");
+  imgidx = parseInt(imgidx);
+  if (Number.isNaN(imgidx) || imgidx < 0 || imgidx >= IMAGE_URLS.length) {
+    console.error("unable to set the active image");
+    return;
+  }
+
+  product_image.src = IMAGE_URLS[imgidx];
+}
+
+function initThumbnails() {
+  const imgs = [];
+  let idx = 0;
+  for (let url of IMAGE_URLS) {
+    let isActive;
+    if (idx === 0) isActive = true;
+    else isActive = false;
+
+    const label = "Activate thumbnail " + (idx + 1);
+    const button = makeThumbnailImageButton(url, label, isActive);
+    button.setAttribute("url_idx", idx);
+    imgs.push(button);
+
+    idx += 1;
+  }
+
+  for (let img of imgs) thumbnails_container.appendChild(img);
+}
+
+initThumbnails();
+
 const sidebar_open_button = document.querySelector("#sidebar-open-button");
 const sidebar_close_button = document.querySelector("#sidebar-close-button");
 const sidebar = document.querySelector("#sidebar");

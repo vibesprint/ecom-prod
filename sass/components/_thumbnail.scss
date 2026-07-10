@@ -1,0 +1,39 @@
+.thumbnails {
+  display: none;
+  justify-content: space-between;
+  // position: relative;
+}
+
+.thumbnails__thumbnail {
+  width: 88px;
+  height: 88px;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+
+  &:hover,
+  &:focus {
+    cursor: pointer;
+  }
+}
+
+.thumbnails__thumbnail-image {
+  width: 100%;
+}
+
+@media (min-width: 80rem) {
+  .thumbnails {
+    display: flex;
+  }
+
+  .thumbnails__thumbnail--active {
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgb(from #ffffff r g b / 70%);
+    }
+
+    border: 2px solid var(--orange-500);
+  }
+}

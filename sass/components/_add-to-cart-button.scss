@@ -31,11 +31,18 @@
 
 .add-to-cart-button__text {
   @include fonts.text-preset-3-bold;
+  line-height: 1;
   color: var(--grey-950);
 }
 
 @media (min-width: 48rem) {
   .add-to-cart-button {
     padding: 18px 90px;
+  }
+}
+
+@media (min-width: 80rem) {
+  .add-to-cart-button {
+    padding: 16px 72px;
   }
 }
