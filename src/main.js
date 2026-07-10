@@ -51,7 +51,7 @@ sidebar_close_button.addEventListener("click", () => {
 
 function openSidebar() {
   sidebar.classList.add("sidebar--active");
-  sidebar.querySelector(".primary-nav__link a");
+  const first_elem = sidebar.querySelector(".primary-nav__link a");
   first_elem?.focus();
 }
 

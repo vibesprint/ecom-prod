@@ -26,9 +26,18 @@
     <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
   </head>
   <body>
-    <div id="sidebar" class="sidebar">
-      <button id="sidebar-close-button" class="sidebar__close-button">
-        <img src="./images/icon-close.svg" alt="Close menu" />
+    <aside
+      id="sidebar"
+      class="sidebar"
+      aria-label="Sidebar Menu"
+      aria-modal="true"
+    >
+      <button
+        id="sidebar-close-button"
+        aria-label="Close menu"
+        class="sidebar__close-button"
+      >
+        <img src="./images/icon-close.svg" alt="" />
       </button>
       <div class="sidebar__body">
         <ul class="primary-nav">
@@ -49,16 +58,20 @@
           </li>
         </ul>
       </div>
-    </div>
+    </aside>
 
     <header>
       <nav class="header">
         <div class="header__left">
-          <button id="sidebar-open-button" class="hamburger-button">
-            <img src="./images/icon-menu.svg" alt="open menu" />
+          <button
+            id="sidebar-open-button"
+            aria-label="Open sidebar menu"
+            class="hamburger-button"
+          >
+            <img src="./images/icon-menu.svg" alt="" />
           </button>
-          <a class="header__logo" href="#">
-            <img src="./images/logo.svg" alt="Go to home page" />
+          <a class="header__logo" href="#" aria-label="Go to main page">
+            <img src="./images/logo.svg" alt="" />
           </a>
 
           <div class="desktop-nav">
@@ -83,12 +96,8 @@
         </div>
 
         <div class="header__right">
-          <button id="cart-button" class="cart-icon">
-            <img
-              class="cart-icon__image"
-              src="./images/icon-cart.svg"
-              alt="Show cart"
-            />
+          <button id="cart-button" class="cart-icon" aria-label="Show cart">
+            <img class="cart-icon__image" src="./images/icon-cart.svg" alt="" />
             <p id="cart-item-count" class="cart-icon__count">0</p>
           </button>
 
@@ -111,40 +120,56 @@
         />
 
         <div class="product__image-nav">
-          <button id="previous-image-button" class="product__nav-button">
+          <button
+            id="previous-image-button"
+            class="product__nav-button"
+            aria-label="Show previous product image"
+          >
             <img
               class="product__nav-image"
               src="./images/icon-previous.svg"
-              alt="Previous Product"
+              alt=""
             />
           </button>
-          <button id="next-image-button" class="product__nav-button">
+          <button
+            id="next-image-button"
+            class="product__nav-button"
+            aria-label="Show next product image"
+          >
             <img
               class="product__nav-image"
               src="./images/icon-next.svg"
-              alt="Next Product"
+              alt=""
             />
           </button>
         </div>
-        <div id="cart-display" class="cart-display cart-display--disabled">
-          <p class="cart-display__heading">Cart</p>
+        <dialog
+          id="cart-display"
+          class="cart-display cart-display--disabled"
+          aria-labelledby="cart-dialog-label"
+          aria-modal="true"
+        >
+          <h2 id="cart-dialog-label" class="cart-display__heading">Cart</h2>
           <div id="cart-list" class="cart-items-list cart-items-list--empty">
             <ul id="items-in-cart" class="cart-items-list__items"></ul>
             <button
               id="checkout-button"
               class="cart-items-list__checkout-button"
+              aria-label="Go to checkout"
             >
               <p class="cart-items-list__checkout-button-text">Checkout</p>
             </button>
           </div>
-        </div>
+        </dialog>
       </div>
 
-      <div class="product__body">
+      <section class="product__body" aria-labelledby="product-title">
         <div class="product__text-section">
           <div class="product__text-header">
             <p class="product__tag">Sneaker companion</p>
-            <h1 class="product__name">Fall Limited Edition Sneakers</h1>
+            <h2 id="product-title" class="product__name">
+              Fall Limited Edition Sneakers
+            </h2>
           </div>
 
           <p class="product__desc">
@@ -155,37 +180,61 @@
         </div>
         <div class="product__price">
           <div class="product__price-left">
-            <p class="product__price-discounted">$125.00</p>
-            <p class="product__price-discount-pct">50%</p>
+            <p
+              class="product__price-discounted"
+              aria-description="Discounted price"
+            >
+              $125.00
+            </p>
+            <p
+              class="product__price-discount-pct"
+              aria-description="Discount percentage"
+            >
+              50%
+            </p>
           </div>
           <div class="product__price-right">
-            <p class="product__price-original">$250.00</p>
+            <p
+              class="product__price-original"
+              aria-description="Original price"
+            >
+              $250.00
+            </p>
           </div>
         </div>
         <div class="product__cart-section">
           <div class="product__counter">
-            <button class="product__dec-button">
+            <button
+              class="product__dec-button"
+              aria-label="Decrease product quantity by 1"
+            >
               <img
                 class="product__dec-button-image"
                 src="./images/icon-minus.svg"
-                alt="Decrease product quantity by 1"
+                alt=""
               />
             </button>
             <p class="product__counter-text">0</p>
-            <button class="product__inc-button">
+            <button
+              class="product__inc-button"
+              aria-label="Increase product quantity by 1"
+            >
               <img
                 class="product__inc-button-image"
                 src="./images/icon-plus.svg"
-                alt="Increase product quantity by 1"
+                alt=""
               />
             </button>
           </div>
-          <button class="add-to-cart-button">
+          <button
+            class="add-to-cart-button"
+            aria-label="Add 1 of product to the cart"
+          >
             <span class="add-to-cart-button__icon"></span>
             <p class="add-to-cart-button__text">Add to cart</p>
           </button>
         </div>
-      </div>
+      </section>
     </main>
 
     <script src="./src/main.js"></script>
