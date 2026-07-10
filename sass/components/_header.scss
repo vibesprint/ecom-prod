@@ -22,3 +22,17 @@
     max-height: 24px;
   }
 }
+
+@media (min-width: 48rem) {
+  .header {
+    padding-bottom: 32px;
+
+    .header__right {
+      gap: 48px;
+    }
+
+    .header__avatar {
+      max-height: 50px;
+    }
+  }
+}

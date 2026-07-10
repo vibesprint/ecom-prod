@@ -33,3 +33,9 @@
   @include fonts.text-preset-3-bold;
   color: var(--grey-950);
 }
+
+@media (min-width: 48rem) {
+  .add-to-cart-button {
+    padding: 18px 90px;
+  }
+}

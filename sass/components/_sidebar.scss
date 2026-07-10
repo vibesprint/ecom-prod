@@ -31,3 +31,10 @@
     cursor: pointer;
   }
 }
+
+@media (min-width: 48rem) {
+  .sidebar {
+    padding: 48px 80px;
+    min-width: 40%;
+  }
+}

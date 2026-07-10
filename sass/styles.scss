@@ -1,7 +1,14 @@
 @use "globals";
 @use "components";
 
-body {
-  display: grid;
+.whole-container {
   gap: 24px;
+  margin-inline: auto;
+}
+
+@media (min-width: 48rem) {
+  .whole-container {
+    gap: 48px;
+    max-width: 80%;
+  }
 }

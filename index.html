@@ -26,217 +26,222 @@
     <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
   </head>
   <body>
-    <aside
-      id="sidebar"
-      class="sidebar"
-      aria-label="Sidebar Menu"
-      aria-modal="true"
-    >
-      <button
-        id="sidebar-close-button"
-        aria-label="Close menu"
-        class="sidebar__close-button"
+    <div class="whole-container">
+      <aside
+        id="sidebar"
+        class="sidebar"
+        aria-label="Sidebar Menu"
+        aria-modal="true"
       >
-        <img src="./images/icon-close.svg" alt="" />
-      </button>
-      <div class="sidebar__body">
-        <ul class="primary-nav">
-          <li class="primary-nav__link">
-            <a href="#">Collections</a>
-          </li>
-          <li class="primary-nav__link">
-            <a href="#">Men</a>
-          </li>
-          <li class="primary-nav__link">
-            <a href="#">Women</a>
-          </li>
-          <li class="primary-nav__link">
-            <a href="#">About</a>
-          </li>
-          <li class="primary-nav__link">
-            <a href="#">Contact</a>
-          </li>
-        </ul>
-      </div>
-    </aside>
-
-    <header>
-      <nav class="header">
-        <div class="header__left">
-          <button
-            id="sidebar-open-button"
-            aria-label="Open sidebar menu"
-            class="hamburger-button"
-          >
-            <img src="./images/icon-menu.svg" alt="" />
-          </button>
-          <a class="header__logo" href="#" aria-label="Go to main page">
-            <img src="./images/logo.svg" alt="" />
-          </a>
-
-          <div class="desktop-nav">
-            <ul class="primary-nav">
-              <li class="primary-nav__link">
-                <a href="#">Collections</a>
-              </li>
-              <li class="primary-nav__link">
-                <a href="#">Men</a>
-              </li>
-              <li class="primary-nav__link">
-                <a href="#">Women</a>
-              </li>
-              <li class="primary-nav__link">
-                <a href="#">About</a>
-              </li>
-              <li class="primary-nav__link">
-                <a href="#">Contact</a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="header__right">
-          <button id="cart-button" class="cart-icon" aria-label="Show cart">
-            <img class="cart-icon__image" src="./images/icon-cart.svg" alt="" />
-            <p id="cart-item-count" class="cart-icon__count">0</p>
-          </button>
-
-          <img
-            class="header__avatar"
-            src="./images/image-avatar.png"
-            alt="Profile"
-          />
-        </div>
-      </nav>
-    </header>
-
-    <main id="product" product_price="125" class="product">
-      <div class="product__image-card">
-        <img
-          id="product-image"
-          class="product__image"
-          src="./images/image-product-1.jpg"
-          alt="Product"
-        />
-
-        <div class="product__image-nav">
-          <button
-            id="previous-image-button"
-            class="product__nav-button"
-            aria-label="Show previous product image"
-          >
-            <img
-              class="product__nav-image"
-              src="./images/icon-previous.svg"
-              alt=""
-            />
-          </button>
-          <button
-            id="next-image-button"
-            class="product__nav-button"
-            aria-label="Show next product image"
-          >
-            <img
-              class="product__nav-image"
-              src="./images/icon-next.svg"
-              alt=""
-            />
-          </button>
-        </div>
-        <dialog
-          id="cart-display"
-          class="cart-display cart-display--disabled"
-          aria-labelledby="cart-dialog-label"
-          aria-modal="true"
+        <button
+          id="sidebar-close-button"
+          aria-label="Close menu"
+          class="sidebar__close-button"
         >
-          <h2 id="cart-dialog-label" class="cart-display__heading">Cart</h2>
-          <div id="cart-list" class="cart-items-list cart-items-list--empty">
-            <ul id="items-in-cart" class="cart-items-list__items"></ul>
+          <img src="./images/icon-close.svg" alt="" />
+        </button>
+        <div class="sidebar__body">
+          <ul class="primary-nav">
+            <li class="primary-nav__link">
+              <a href="#">Collections</a>
+            </li>
+            <li class="primary-nav__link">
+              <a href="#">Men</a>
+            </li>
+            <li class="primary-nav__link">
+              <a href="#">Women</a>
+            </li>
+            <li class="primary-nav__link">
+              <a href="#">About</a>
+            </li>
+            <li class="primary-nav__link">
+              <a href="#">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <header>
+        <nav class="header">
+          <div class="header__left">
             <button
-              id="checkout-button"
-              class="cart-items-list__checkout-button"
-              aria-label="Go to checkout"
+              id="sidebar-open-button"
+              aria-label="Open sidebar menu"
+              class="hamburger-button"
             >
-              <p class="cart-items-list__checkout-button-text">Checkout</p>
+              <img src="./images/icon-menu.svg" alt="" />
             </button>
-          </div>
-        </dialog>
-      </div>
+            <a class="header__logo" href="#" aria-label="Go to main page">
+              <img src="./images/logo.svg" alt="" />
+            </a>
 
-      <section class="product__body" aria-labelledby="product-title">
-        <div class="product__text-section">
-          <div class="product__text-header">
-            <p class="product__tag">Sneaker companion</p>
-            <h2 id="product-title" class="product__name">
-              Fall Limited Edition Sneakers
-            </h2>
+            <div class="desktop-nav">
+              <ul class="primary-nav">
+                <li class="primary-nav__link">
+                  <a href="#">Collections</a>
+                </li>
+                <li class="primary-nav__link">
+                  <a href="#">Men</a>
+                </li>
+                <li class="primary-nav__link">
+                  <a href="#">Women</a>
+                </li>
+                <li class="primary-nav__link">
+                  <a href="#">About</a>
+                </li>
+                <li class="primary-nav__link">
+                  <a href="#">Contact</a>
+                </li>
+              </ul>
+            </div>
           </div>
 
-          <p class="product__desc">
-            These low-profile sneakers are your perfect casual wear companion.
-            Featuring a durable rubber outer sole, they’ll withstand everything
-            the weather can offer.
-          </p>
-        </div>
-        <div class="product__price">
-          <div class="product__price-left">
-            <p
-              class="product__price-discounted"
-              aria-description="Discounted price"
-            >
-              $125.00
-            </p>
-            <p
-              class="product__price-discount-pct"
-              aria-description="Discount percentage"
-            >
-              50%
-            </p>
+          <div class="header__right">
+            <button id="cart-button" class="cart-icon" aria-label="Show cart">
+              <img
+                class="cart-icon__image"
+                src="./images/icon-cart.svg"
+                alt=""
+              />
+              <p id="cart-item-count" class="cart-icon__count">0</p>
+            </button>
+
+            <img
+              class="header__avatar"
+              src="./images/image-avatar.png"
+              alt="Profile"
+            />
           </div>
-          <div class="product__price-right">
-            <p
-              class="product__price-original"
-              aria-description="Original price"
-            >
-              $250.00
-            </p>
-          </div>
-        </div>
-        <div class="product__cart-section">
-          <div class="product__counter">
+        </nav>
+      </header>
+
+      <main id="product" product_price="125" class="product">
+        <div class="product__image-card">
+          <img
+            id="product-image"
+            class="product__image"
+            src="./images/image-product-1.jpg"
+            alt="Product"
+          />
+
+          <div class="product__image-nav">
             <button
-              class="product__dec-button"
-              aria-label="Decrease product quantity by 1"
+              id="previous-image-button"
+              class="product__nav-button"
+              aria-label="Show previous product image"
             >
               <img
-                class="product__dec-button-image"
-                src="./images/icon-minus.svg"
+                class="product__nav-image"
+                src="./images/icon-previous.svg"
                 alt=""
               />
             </button>
-            <p class="product__counter-text">0</p>
             <button
-              class="product__inc-button"
-              aria-label="Increase product quantity by 1"
+              id="next-image-button"
+              class="product__nav-button"
+              aria-label="Show next product image"
             >
               <img
-                class="product__inc-button-image"
-                src="./images/icon-plus.svg"
+                class="product__nav-image"
+                src="./images/icon-next.svg"
                 alt=""
               />
             </button>
           </div>
-          <button
-            class="add-to-cart-button"
-            aria-label="Add 1 of product to the cart"
+          <dialog
+            id="cart-display"
+            class="cart-display cart-display--disabled"
+            aria-labelledby="cart-dialog-label"
+            aria-modal="true"
           >
-            <span class="add-to-cart-button__icon"></span>
-            <p class="add-to-cart-button__text">Add to cart</p>
-          </button>
+            <h2 id="cart-dialog-label" class="cart-display__heading">Cart</h2>
+            <div id="cart-list" class="cart-items-list cart-items-list--empty">
+              <ul id="items-in-cart" class="cart-items-list__items"></ul>
+              <button
+                id="checkout-button"
+                class="cart-items-list__checkout-button"
+                aria-label="Go to checkout"
+              >
+                <p class="cart-items-list__checkout-button-text">Checkout</p>
+              </button>
+            </div>
+          </dialog>
         </div>
-      </section>
-    </main>
 
+        <section class="product__body" aria-labelledby="product-title">
+          <div class="product__text-section">
+            <div class="product__text-header">
+              <p class="product__tag">Sneaker companion</p>
+              <h2 id="product-title" class="product__name">
+                Fall Limited Edition Sneakers
+              </h2>
+            </div>
+
+            <p class="product__desc">
+              These low-profile sneakers are your perfect casual wear companion.
+              Featuring a durable rubber outer sole, they’ll withstand
+              everything the weather can offer.
+            </p>
+          </div>
+          <div class="product__price">
+            <div class="product__price-left">
+              <p
+                class="product__price-discounted"
+                aria-description="Discounted price"
+              >
+                $125.00
+              </p>
+              <p
+                class="product__price-discount-pct"
+                aria-description="Discount percentage"
+              >
+                50%
+              </p>
+            </div>
+            <div class="product__price-right">
+              <p
+                class="product__price-original"
+                aria-description="Original price"
+              >
+                $250.00
+              </p>
+            </div>
+          </div>
+          <div class="product__cart-section">
+            <div class="product__counter">
+              <button
+                class="product__dec-button"
+                aria-label="Decrease product quantity by 1"
+              >
+                <img
+                  class="product__dec-button-image"
+                  src="./images/icon-minus.svg"
+                  alt=""
+                />
+              </button>
+              <p class="product__counter-text">0</p>
+              <button
+                class="product__inc-button"
+                aria-label="Increase product quantity by 1"
+              >
+                <img
+                  class="product__inc-button-image"
+                  src="./images/icon-plus.svg"
+                  alt=""
+                />
+              </button>
+            </div>
+            <button
+              class="add-to-cart-button"
+              aria-label="Add 1 of product to the cart"
+            >
+              <span class="add-to-cart-button__icon"></span>
+              <p class="add-to-cart-button__text">Add to cart</p>
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
     <script src="./src/main.js"></script>
   </body>
 </html>
