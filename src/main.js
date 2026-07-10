@@ -63,7 +63,6 @@ function closeSidebar() {
 const CART = [];
 
 function addToCart(product_id, product_name, quantity, price) {
-  console.log("the cart is", CART);
   const prod = findProduct(product_id);
   if (prod == null) {
     CART.push({ product_id, product_name, quantity, price });
@@ -160,9 +159,9 @@ function informAllCartListeners() {
 */
 
 const cart_button = document.querySelector("#cart-button");
-const cart_display = product.querySelector("#cart-display");
-const items_list_element = product.querySelector("#items-in-cart");
-const cart_list = product.querySelector("#cart-list");
+const cart_display = document.querySelector("#cart-display");
+const items_list_element = cart_display.querySelector("#items-in-cart");
+const cart_list = cart_display.querySelector("#cart-list");
 
 cart_button.addEventListener("click", () => {
   cart_display.classList.toggle("cart-display--disabled");

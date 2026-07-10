@@ -9,15 +9,20 @@
   background-color: var(--white);
   border-radius: 10px;
 
+  box-shadow: 0px 20px 50px -20px rgb(from #1d2026 r g b / 10%);
+
+  width: 350px;
+  height: 256px;
+
   .cart-display__heading {
     @include fonts.text-preset-3-bold;
   }
 
   box-sizing: border-box;
   position: absolute;
-  top: 2.5%;
-  width: 95%;
-  left: 2.5%;
+  top: calc(100% + 1rem);
+  right: -200%;
+  left: auto;
   z-index: 10;
 }
 
@@ -27,4 +32,10 @@
 
 .cart-display--disabled {
   display: none;
+}
+
+@media (min-width: 48rem) {
+  .cart-display {
+    gap: 24px;
+  }
 }

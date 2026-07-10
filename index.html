@@ -97,14 +97,42 @@
           </div>
 
           <div class="header__right">
-            <button id="cart-button" class="cart-icon" aria-label="Show cart">
-              <img
-                class="cart-icon__image"
-                src="./images/icon-cart.svg"
-                alt=""
-              />
-              <p id="cart-item-count" class="cart-icon__count">0</p>
-            </button>
+            <div class="cart">
+              <button id="cart-button" class="cart-icon" aria-label="Show cart">
+                <img
+                  class="cart-icon__image"
+                  src="./images/icon-cart.svg"
+                  alt=""
+                />
+                <p id="cart-item-count" class="cart-icon__count">0</p>
+              </button>
+
+              <dialog
+                id="cart-display"
+                class="cart-display cart-display--disabled"
+                aria-labelledby="cart-dialog-label"
+                aria-modal="true"
+              >
+                <h2 id="cart-dialog-label" class="cart-display__heading">
+                  Cart
+                </h2>
+                <div
+                  id="cart-list"
+                  class="cart-items-list cart-items-list--empty"
+                >
+                  <ul id="items-in-cart" class="cart-items-list__items"></ul>
+                  <button
+                    id="checkout-button"
+                    class="cart-items-list__checkout-button"
+                    aria-label="Go to checkout"
+                  >
+                    <p class="cart-items-list__checkout-button-text">
+                      Checkout
+                    </p>
+                  </button>
+                </div>
+              </dialog>
+            </div>
 
             <img
               class="header__avatar"
@@ -148,24 +176,6 @@
               />
             </button>
           </div>
-          <dialog
-            id="cart-display"
-            class="cart-display cart-display--disabled"
-            aria-labelledby="cart-dialog-label"
-            aria-modal="true"
-          >
-            <h2 id="cart-dialog-label" class="cart-display__heading">Cart</h2>
-            <div id="cart-list" class="cart-items-list cart-items-list--empty">
-              <ul id="items-in-cart" class="cart-items-list__items"></ul>
-              <button
-                id="checkout-button"
-                class="cart-items-list__checkout-button"
-                aria-label="Go to checkout"
-              >
-                <p class="cart-items-list__checkout-button-text">Checkout</p>
-              </button>
-            </div>
-          </dialog>
         </div>
 
         <section class="product__body" aria-labelledby="product-title">

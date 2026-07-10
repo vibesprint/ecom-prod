@@ -76,6 +76,13 @@
   gap: 8px;
 }
 
+.cart-items-list__delete-button {
+  &:hover,
+  &:focus {
+    cursor: pointer;
+  }
+}
+
 .cart-items-list__checkout-button {
   background-color: var(--orange-500);
   padding: 16px 104px;
