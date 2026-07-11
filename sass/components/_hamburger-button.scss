@@ -4,3 +4,9 @@
     cursor: pointer;
   }
 }
+
+@media (min-width: 80rem) {
+  .hamburger-button {
+    display: none;
+  }
+}
