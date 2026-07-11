@@ -5,12 +5,14 @@
   display: grid;
   gap: 24px;
   margin-inline: auto;
+  margin-top: 1rem;
 }
 
 @media (min-width: 48rem) {
   .whole-container {
     gap: 48px;
     max-width: 80%;
+    margin-top: 2rem;
   }
 }
 

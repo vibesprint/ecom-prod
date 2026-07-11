@@ -197,7 +197,8 @@
 @media (min-width: 80rem) {
   .product {
     display: grid;
-    grid-template-columns: 448px 1fr;
+    grid-template-columns: 448px 445px;
+    justify-content: center;
     gap: 128px;
     align-items: center;
 
