@@ -144,34 +144,37 @@
       </header>
 
       <main id="product" product_price="125" class="product">
-        <div class="product__image-card">
-          <img
-            id="product-image"
-            class="product__image"
-            src="./images/image-product-1.jpg"
-            alt="Product"
-          />
+        <div class="gallery product__image-card">
+          <button class="product__image-button">
+            <img
+              id="product-image"
+              class="gallery__product-image product__image"
+              src="./images/image-product-1.jpg"
+              alt="Product"
+            />
+          </button>
+
           <div id="image-thumbnails-container" class="thumbnails"></div>
 
-          <div class="product__image-nav">
+          <div class="gallery-nav product__image-nav">
             <button
               id="previous-image-button"
-              class="product__nav-button"
+              class="gallery-nav__prev-button product__nav-button"
               aria-label="Show previous product image"
             >
               <img
-                class="product__nav-image"
+                class="gallery-nav__button-image product__nav-image"
                 src="./images/icon-previous.svg"
                 alt=""
               />
             </button>
             <button
               id="next-image-button"
-              class="product__nav-button"
+              class="gallery-nav__next-button product__nav-button"
               aria-label="Show next product image"
             >
               <img
-                class="product__nav-image"
+                class="gallery-nav__button-image product__nav-image"
                 src="./images/icon-next.svg"
                 alt=""
               />
@@ -253,6 +256,51 @@
         </section>
       </main>
     </div>
+
+    <dialog id="lightbox">
+      <div class="lightbox">
+        <button class="lightbox__close-button" aria-label="Close lightbox">
+          <img
+            class="lightbox__close-button-image"
+            src="./images/icon-close.svg"
+            alt=""
+          />
+        </button>
+
+        <div class="gallery lightbox__gallery">
+          <img
+            class="gallery__product-image lightbox__product-image"
+            src="./images/image-product-1.jpg"
+            alt="Product"
+          />
+          <div class="thumbnails lightbox__thumbnails"></div>
+
+          <div class="gallery-nav lightbox__nav">
+            <button
+              class="gallery-nav__prev-button lightbox__nav-button"
+              aria-label="Show previous product image"
+            >
+              <img
+                class="gallery-nav__button-image"
+                src="./images/icon-previous.svg"
+                alt=""
+              />
+            </button>
+            <button
+              class="gallery-nav__next-button lightbox__nav-button"
+              aria-label="Show next product image"
+            >
+              <img
+                class="gallery-nav__button-image"
+                src="./images/icon-next.svg"
+                alt=""
+              />
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
     <script src="./src/main.js"></script>
   </body>
 </html>

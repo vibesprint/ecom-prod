@@ -1,19 +1,5 @@
 const product = document.querySelector("#product");
 
-const next_button = product.querySelector("#next-image-button");
-const previous_button = product.querySelector("#previous-image-button");
-const product_image = product.querySelector("#product-image");
-
-next_button.addEventListener("click", () => {
-  const url = getNextImageUrl();
-  product_image.src = url;
-});
-
-previous_button.addEventListener("click", () => {
-  const url = getPreviousImageUrl();
-  product_image.src = url;
-});
-
 const IMAGE_URLS = [
   "./images/image-product-1.jpg",
   "./images/image-product-2.jpg",
@@ -37,11 +23,9 @@ function getPreviousImageUrl() {
   return IMAGE_URLS[CURRENT_IDX];
 }
 
-const thumbnails_container = product.querySelector(
-  "#image-thumbnails-container",
-);
+const galleries = document.querySelectorAll(".gallery");
 
-function makeThumbnailImageButton(src, aria_label, isActive) {
+function makeThumbnailImageButton(gallery, src, aria_label, isActive) {
   const classes = ["thumbnails__thumbnail"];
   if (isActive) classes.push("thumbnails__thumbnail--active");
 
@@ -49,7 +33,7 @@ function makeThumbnailImageButton(src, aria_label, isActive) {
   button.setAttribute("aria-label", aria_label);
   for (let cls of classes) button.classList.add(cls);
 
-  button.addEventListener("click", () => setActiveThumbnail(button));
+  button.addEventListener("click", () => setActiveThumbnail(gallery, button));
 
   const img = document.createElement("img");
   img.src = src;
@@ -61,7 +45,10 @@ function makeThumbnailImageButton(src, aria_label, isActive) {
   return button;
 }
 
-function setActiveThumbnail(thumbnail) {
+function setActiveThumbnail(gallery, thumbnail) {
+  const thumbnails_container = gallery.querySelector(".thumbnails");
+  const product_image = gallery.querySelector(".gallery__product-image");
+
   for (let child of thumbnails_container.querySelectorAll(
     ".thumbnails__thumbnail",
   )) {
@@ -80,7 +67,16 @@ function setActiveThumbnail(thumbnail) {
   product_image.src = IMAGE_URLS[imgidx];
 }
 
-function initThumbnails() {
+function initGalleries() {
+  for (let gallery of galleries) {
+    initThumbnails(gallery);
+    initGalleryNavigation(gallery);
+  }
+}
+
+function initThumbnails(gallery) {
+  const thumbnails_container = gallery.querySelector(".thumbnails");
+
   const imgs = [];
   let idx = 0;
   for (let url of IMAGE_URLS) {
@@ -89,7 +85,7 @@ function initThumbnails() {
     else isActive = false;
 
     const label = "Activate thumbnail " + (idx + 1);
-    const button = makeThumbnailImageButton(url, label, isActive);
+    const button = makeThumbnailImageButton(gallery, url, label, isActive);
     button.setAttribute("url_idx", idx);
     imgs.push(button);
 
@@ -99,7 +95,58 @@ function initThumbnails() {
   for (let img of imgs) thumbnails_container.appendChild(img);
 }
 
-initThumbnails();
+function initGalleryNavigation(gallery) {
+  const next_button = gallery.querySelector(".gallery-nav__next-button");
+  const prev_button = gallery.querySelector(".gallery-nav__prev-button");
+
+  const product_image = gallery.querySelector(".gallery__product-image");
+
+  next_button.addEventListener("click", () => {
+    product_image.src = getNextImageUrl();
+  });
+
+  prev_button.addEventListener("click", () => {
+    product_image.src = getPreviousImageUrl();
+  });
+}
+
+initGalleries();
+
+function initLightbox() {
+  const lightbox = document.querySelector("#lightbox");
+  const close_button = lightbox.querySelector(".lightbox__close-button");
+
+  close_button.addEventListener("click", () => {
+    lightbox.close();
+  });
+
+  initNavThumbnailsSync(lightbox.querySelector(".gallery"));
+
+  // Wire the show lightbox action
+
+  const product_image = product.querySelector(".product__image-button");
+  product_image.addEventListener("click", () => {
+    lightbox.showModal();
+  });
+
+  // Disable lightbox showing for smaller devices
+
+  const mq = window.matchMedia("(max-width: 80rem)");
+  const updateButton = () => {
+    product_image.disabled = mq.matches;
+  };
+
+  updateButton();
+  mq.addEventListener("change", updateButton);
+}
+
+function initNavThumbnailsSync() {
+  // TODO
+  // When the lightox next and previous button is pressed, both the main product image
+  // and active thumnnail image should sync
+}
+
+initLightbox();
 
 const sidebar_open_button = document.querySelector("#sidebar-open-button");
 const sidebar_close_button = document.querySelector("#sidebar-close-button");

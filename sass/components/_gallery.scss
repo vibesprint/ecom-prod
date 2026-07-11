@@ -1,0 +1,29 @@
+.gallery {
+  position: relative;
+  display: grid;
+  gap: 32px;
+}
+
+.gallery-nav {
+  position: absolute;
+  display: flex;
+  justify-content: space-between;
+  inset: 50% 0px;
+}
+
+.gallery-nav__prev-button,
+.gallery-nav__next-button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--white);
+
+  &:hover,
+  &:focus {
+    cursor: pointer;
+  }
+}
+
+.gallery-nav__button-image {
+  max-width: 100%;
+}

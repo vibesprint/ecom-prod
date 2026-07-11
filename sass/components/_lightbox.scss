@@ -1,0 +1,36 @@
+.lightbox {
+  display: grid;
+  gap: 24px;
+}
+
+.lightbox__close-button {
+  justify-self: end;
+
+  &:hover,
+  &:focus {
+    cursor: pointer;
+  }
+}
+
+.lightbox__product-image {
+  border-radius: 15px;
+  height: 550px;
+}
+
+.lightbox__gallery {
+  gap: 40px;
+}
+
+.lightbox__nav-button {
+  width: 56px;
+  height: 56px;
+}
+
+.lightbox__nav {
+  inset: 50% -5%;
+}
+
+.lightbox__thumbnails {
+  margin-inline: auto;
+  gap: 32px;
+}
